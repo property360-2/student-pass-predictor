@@ -7,10 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class Student
- * 
+ *
  * Represents a student entity with study habits and attendance data.
- * 
- * @package App\Models
+ *
  * @property int $id
  * @property string $name
  * @property float $study_hours

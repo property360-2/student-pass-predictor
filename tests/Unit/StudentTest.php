@@ -2,9 +2,9 @@
 
 namespace Tests\Unit;
 
-use Tests\TestCase;
 use App\Models\Student;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class StudentTest extends TestCase
 {
@@ -30,7 +30,7 @@ class StudentTest extends TestCase
 
     public function test_student_model_mass_assignment(): void
     {
-        $student = new Student();
+        $student = new Student;
         $student->fill([
             'name' => 'Mass Assign',
             'study_hours' => 10,

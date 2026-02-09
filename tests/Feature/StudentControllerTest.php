@@ -2,10 +2,9 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Tests\TestCase;
 use App\Models\Student;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class StudentControllerTest extends TestCase
 {
@@ -39,7 +38,7 @@ class StudentControllerTest extends TestCase
 
         $response->assertRedirect('/students');
         $response->assertSessionHas('success');
-        
+
         $this->assertDatabaseHas('students', [
             'name' => 'New Student',
         ]);
@@ -57,5 +56,19 @@ class StudentControllerTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors(['name', 'study_hours', 'attendance']);
+    }
+
+    /**
+     * Test student deletion.
+     */
+    public function test_student_can_be_deleted(): void
+    {
+        $student = Student::factory()->create();
+
+        $response = $this->delete("/students/{$student->id}");
+
+        $response->assertRedirect('/students');
+        $response->assertSessionHas('success');
+        $this->assertDatabaseMissing('students', ['id' => $student->id]);
     }
 }
